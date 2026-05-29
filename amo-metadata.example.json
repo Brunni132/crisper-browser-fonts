@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "en-US": "Makes browser fonts appear sharper on web pages."
+  },
+  "categories": {
+    "firefox": [
+      "appearance"
+    ]
+  },
+  "version": {
+    "license": "MPL-2.0"
+  },
+  "requires_payment": false
+}

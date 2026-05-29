@@ -1,0 +1,20 @@
+{
+  "name": "crisper-browser-fonts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension for sharper browser fonts.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "package": "node scripts/build.mjs --package",
+    "package:chrome": "node scripts/build.mjs --target=chrome --package",
+    "package:firefox": "node scripts/build.mjs --target=firefox --package",
+    "sign:firefox": "npm run build:firefox && web-ext sign --source-dir=dist/firefox-extension --artifacts-dir=dist/signed --channel=unlisted",
+    "sign:firefox:listed": "npm run build:firefox && web-ext sign --source-dir=dist/firefox-extension --artifacts-dir=dist/signed --channel=listed --amo-metadata=amo-metadata.json",
+    "validate": "node scripts/build.mjs --validate-only"
+  },
+  "devDependencies": {
+    "web-ext": "^10.3.0"
+  }
+}
