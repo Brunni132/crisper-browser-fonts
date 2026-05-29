@@ -3,8 +3,10 @@
  */
 body {
   background-color: #d0dbff;
-  min-width: 357px;
+  width: 357px;
   overflow-x: hidden;
+  font-family: system-ui;
+  font-size: 14px;
 }
 
 .tooltip {
@@ -50,21 +52,18 @@ body {
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: none;
   text-shadow: none;
-  font-size: 14px;
 }
 
 .preview-shadow {
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: initial;
   text-shadow: 0px 0px 0.0px rgba(0,0,0,1);
-  font-size: 14px;
 }
 
 .preview-off {
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: initial;
   text-shadow: initial;
-  font-size: 14px;
 }
 
 .tooltip-text {
