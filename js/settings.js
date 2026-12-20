@@ -6,6 +6,7 @@ window.onload = function() {
             off: document.getElementById('type-off'),
             jagged: document.getElementById('type-jagged'),
             shadow: document.getElementById('type-shadow'),
+            stroke: document.getElementById('type-stroke'),
         },
         color: {
             0: document.getElementById('color-0'),
@@ -38,7 +39,7 @@ window.onload = function() {
         Object.keys(elements.color).forEach(k => elements.color[k].checked = settings.color === k)
         elements.strength.slider.value = settings.strength
         elements.strength.display.textContent = parseFloat(settings.strength).toFixed(1);
-        elements.shadowOptions.container.style.display = settings.type === 'shadow' ? 'block' : 'none';
+        elements.shadowOptions.container.style.display = (settings.type === 'shadow' || settings.type === 'stroke') ? 'block' : 'none';
         elements.sampleText.container.style = `${getModifiedStyle(settings)}; font-size: ${elements.sampleText.size.value}%;`;
         elements.sampleText.sizeDisplay.textContent = elements.sampleText.size.value.toString() + '%';
     }

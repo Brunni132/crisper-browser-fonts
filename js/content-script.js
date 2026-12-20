@@ -1,5 +1,4 @@
-// TODO: Add a keyboard shortcut maybe, and a way to unregister the CSS when the extension is disabled.
-// TODO: -webkit-text-stroke: 0.5px rgba(0,0,0,1); is very interesting on Windows
+// TODO: Add a keyboard shortcut maybe.
 let styleElement = undefined
 
 function addCssToPage(head, css) {
@@ -7,14 +6,15 @@ function addCssToPage(head, css) {
     if (styleElement) styleElement.remove()
     if (!css) return
 
-    styleElement = document.createElement('style')
-    styleElement.type = 'text/css'
+    // createElementNS so that it also works in non-HTML documents (ex. SVG files)
+    styleElement = document.createElementNS('http://www.w3.org/1999/xhtml', 'style')
     styleElement.appendChild(document.createTextNode(css))
     head.appendChild(styleElement)
 }
 
 function init() {
-    const head = document.head || document.getElementsByTagName('head')[0]
+    // Some documents never get a <head> (ex. SVG files), use the root element instead
+    const head = document.head || document.getElementsByTagName('head')[0] || document.documentElement
     function getAndApplyStorage() {
         readSettings(storageContents => addCssToPage(head, getPageWideStyle(storageContents)))
     }
@@ -23,6 +23,14 @@ function init() {
     chrome.storage.onChanged.addListener((changedContents) => {
         getAndApplyStorage()
     })
+
+    // When the extension is disabled, reloaded or uninstalled, chrome.runtime.id disappears: remove our CSS
+    const cleanupInterval = setInterval(() => {
+        if (!chrome.runtime?.id) {
+            clearInterval(cleanupInterval)
+            addCssToPage(head, undefined)
+        }
+    }, 1000)
 }
 
 // Cleaner, but needs the whole body to load to be applied
@@ -33,7 +41,8 @@ function init() {
 
 // Applies immediately
 let interval = setInterval(() => {
-    if (document.head && interval) {
+    // Stop waiting for the <head> once the document is parsed, it may never come
+    if ((document.head || document.readyState !== 'loading') && interval) {
         clearInterval(interval)
         interval = undefined
         init()

@@ -14,6 +14,10 @@ function getModifiedStyle({ type, color, strength }) {
     // const css = '* {text-shadow: 0px 0px 0.0px rgba(80,80,80,1) !important}'
     // const css = '* {text-shadow: 0px 0px 0.0px rgba(0,0,0,1) !important}'
     switch (type) {
+        case 'stroke': {
+            const width = parseFloat(strength * 0.5).toFixed(2)
+            return `-webkit-text-stroke: ${width}px rgba(${color},${color},${color},1) !important`
+        }
         case 'jagged':
             return '-webkit-font-smoothing: none !important'
         case 'shadow':
