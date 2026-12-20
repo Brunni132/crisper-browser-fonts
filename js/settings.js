@@ -65,16 +65,6 @@ window.onload = function() {
         elements.sampleText.sizeDisplay.textContent = elements.sampleText.size.value.toString() + '%';
     }
 
-    // This hack is to force Chrome to redraw the sample text container, else it might remain in black/white rendering because of the hardware accelerated CSS properties (blur, etc.)
-    setInterval(() => {
-        const backgroundColor = window.getComputedStyle(elements.sampleText.container, null).getPropertyValue('background-color')
-        if (elements.sampleText.container.style.backgroundColor) {
-            elements.sampleText.container.style.backgroundColor = '';
-        } else {
-            elements.sampleText.container.style.backgroundColor = backgroundColor;
-        }
-    }, 1000);
-
     readSettings(storageContents => {
         settings = storageContents;
         updateUi();

@@ -16,10 +16,8 @@ body {
 .tooltip .tooltip-text {
   visibility: hidden;
   min-width: 120px;
-  background-color: rgba(255 255 192 / 70%);
-  backdrop-filter: brightness(300%) saturate(200%) blur(1rem);
+  background-color: #ffffd8;
   box-shadow: 0 10px 15px rgb(0 0 0 / 20%);
-  background-blend-mode: overlay;
   color: #000;
   text-align: center;
   border-radius: 6px;
@@ -175,10 +173,6 @@ body {
 
   .tooltip {
     border-bottom: 1px dotted rgb(128,224,255);
-  }
-
-  .tooltip .tooltip-text {
-    background-color: rgba(255,255,255,0.5);
   }
 
   .preview-shadow {
