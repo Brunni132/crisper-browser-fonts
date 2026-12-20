@@ -8,6 +8,8 @@ function addCssToPage(head, css) {
 
     // createElementNS so that it also works in non-HTML documents (ex. SVG files)
     styleElement = document.createElementNS('http://www.w3.org/1999/xhtml', 'style')
+    // Dark Reader skips style elements with this class (meant for Stylus user styles), so it won't recolour our text-shadow
+    styleElement.classList.add('stylus')
     styleElement.appendChild(document.createTextNode(css))
     head.appendChild(styleElement)
 }
