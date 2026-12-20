@@ -13,13 +13,13 @@
   <form class="settings">
     <fieldset>
       <legend for="select-field">CrispFonts ✨</legend>
-      <p>
-        Settings for
+      <div class="segmented-caption">Settings used when the system is in:</div>
+      <div class="segmented">
         <input type="radio" name="mode" id="mode-light">
-        <label for="mode-light">☀️ Light mode</label>
+        <label for="mode-light">Light mode</label>
         <input type="radio" name="mode" id="mode-dark">
-        <label for="mode-dark">🌙 Dark mode</label>
-      </p>
+        <label for="mode-dark">Dark mode</label>
+      </div>
       <p>
         <input type="radio" name="type" id="type-off">
         <label for="type-off" class="preview-off tooltip">
@@ -95,7 +95,7 @@
           <label for="stroke" class="tooltip" style="margin: 0 10px 0 25px;">
             Stroke
             <span class="tooltip-text tooltip-on-top">Adds an outline of the selected color around each glyph
-              (-webkit-text-stroke), in pixels. Can look very good on Windows.</span>
+              (-webkit-text-stroke), in pixels. Try it if you want bolder fonts.</span>
           </label>
           <input id="stroke" type="range" min="0" max="1" step="0.01" style="flex-grow: 1;" />
           <div id="stroke-value" style="text-align: right; width: 35px;"></div>
@@ -112,11 +112,14 @@
   <div id="sample-text" class="sample-text sample-light">
     <p>Sample text using the selected font settings. You can also simply change the settings while browsing to compare.</p>
     <p>Γειά σου κόσμε. Здравствуй мир. 你好，世界。こんにちは、ワールド。안녕하세요, 세상.</p>
-    <p>* This is only supported on some configurations (ex. for Chrome, on macOS only).</p>
-    <p class="tooltip">
-      ⚠️ This extension's effect may be subtle on dark pages while system is in light mode, and vice versa.
-      <span class="tooltip-text tooltip-on-top">Try setting Extra-contrasted with a white outline. Be aware that this
-        extension may conflict with others which restyle everything, like Dark Reader.</span>
+    <p>
+      * This is only supported on some configurations (ex. for Chrome, on macOS only).
+      <br />
+      <span class="tooltip">
+        ⚠️ This extension's effect may be subtle on dark pages while system is in light mode, and vice versa.
+        <span class="tooltip-text tooltip-on-top">Try setting Extra-contrasted with a white outline. Be aware that this
+          extension may conflict with others which restyle everything, like Dark Reader.</span>
+      </span>
     </p>
   </div>
 
