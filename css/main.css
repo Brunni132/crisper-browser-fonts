@@ -74,6 +74,12 @@ body {
   font-size: 12px;
 }
 
+/* Outline colors, 2 per line */
+.color-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 .sample-text {
   font-family: 'Verdana';
   padding: 0 10px;

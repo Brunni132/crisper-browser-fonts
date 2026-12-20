@@ -7,7 +7,7 @@ const DEFAULT_OPTIONS = {
     dark: {
         type: 'shadow',
         color: '192',
-        strength: '1.00',
+        strength: '0.80',
         stroke: '0',
     },
 }

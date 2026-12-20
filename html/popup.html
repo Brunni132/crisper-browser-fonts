@@ -46,37 +46,45 @@
       <div id="type-shadow-options" style="display: none;">
         <div style="margin-left: 25px; margin-top: 10px;">
           Outline
-          <br />
-          <input type="radio" name="color" id="color-0">
-          <label for="color-0" class="preview-color-0 tooltip">
-            Black (recommended)
-            <span class="tooltip-text">Good all-around. Does little on dark pages, but all OSes do well enough in this
-              case already.</span>
-          </label>
-          <br />
-          <input type="radio" name="color" id="color-80">
-          <label for="color-80" class="preview-color-80 tooltip">
-            Gray 30%
-            <span class="tooltip-text">Compromise making fonts thicker on both bright and dark pages.</span>
-          </label>
-          <br />
-          <input type="radio" name="color" id="color-128">
-          <label for="color-128" class="preview-color-128 tooltip">
-            Gray 50%
-            <span class="tooltip-text">Another compromise for both dark and bright pages.</span>
-          </label>
-          <br />
-          <input type="radio" name="color" id="color-192">
-          <label for="color-192" class="preview-color-192 tooltip">
-            Gray 75%
-            <span class="tooltip-text">TODO Gray 75% tooltip.</span>
-          </label>
-          <br />
-          <input type="radio" name="color" id="color-255">
-          <label for="color-255" class="preview-color-255 tooltip">
-            White
-            <span class="tooltip-text">Try it when browsing mainly dark content.</span>
-          </label>
+          <div class="color-options">
+            <span>
+              <input type="radio" name="color" id="color-0">
+              <label for="color-0" class="preview-color-0 tooltip">
+                Black (recommended)
+                <span class="tooltip-text">Good all-around. Does little on dark pages, but all OSes do well enough in
+                  this case already.</span>
+              </label>
+            </span>
+            <span>
+              <input type="radio" name="color" id="color-80">
+              <label for="color-80" class="preview-color-80 tooltip">
+                Gray 30%
+                <span class="tooltip-text tooltip-on-top">Compromise making fonts thicker on both bright and dark
+                  pages.</span>
+              </label>
+            </span>
+            <span>
+              <input type="radio" name="color" id="color-128">
+              <label for="color-128" class="preview-color-128 tooltip">
+                Gray 50%
+                <span class="tooltip-text">Another compromise for both dark and bright pages.</span>
+              </label>
+            </span>
+            <span>
+              <input type="radio" name="color" id="color-192">
+              <label for="color-192" class="preview-color-192 tooltip">
+                Gray 75%
+                <span class="tooltip-text tooltip-on-top">TODO Gray 75% tooltip.</span>
+              </label>
+            </span>
+            <span>
+              <input type="radio" name="color" id="color-255">
+              <label for="color-255" class="preview-color-255 tooltip">
+                White
+                <span class="tooltip-text">Try it when browsing mainly dark content.</span>
+              </label>
+            </span>
+          </div>
         </div>
         <div style="padding-top: 10px; width: 100%; display: flex; align-items: flex-end;">
           <label for="strength" style="padding: 0 10px 0 25px;">Strength</label>
@@ -105,14 +113,8 @@
     <p>Sample text using the selected font settings. You can also simply change the settings while browsing to compare.</p>
     <p>Γειά σου κόσμε. Здравствуй мир. 你好，世界。こんにちは、ワールド。안녕하세요, 세상.</p>
     <p>* This is only supported on some configurations (ex. for Chrome, on macOS only).</p>
-    <!-- Note shown when editing the light mode settings -->
-    <p class="note-light tooltip">
-      ⚠️ TODO light mode note.
-      <span class="tooltip-text tooltip-on-top">TODO light mode tooltip.</span>
-    </p>
-    <!-- Note shown when editing the dark mode settings -->
-    <p class="note-dark tooltip">
-      ⚠️ This extension's effect may be subtle on dark pages.
+    <p class="tooltip">
+      ⚠️ This extension's effect may be subtle on dark pages while system is in light mode, and vice versa.
       <span class="tooltip-text tooltip-on-top">Try setting Extra-contrasted with a white outline. Be aware that this
         extension may conflict with others which restyle everything, like Dark Reader.</span>
     </p>
