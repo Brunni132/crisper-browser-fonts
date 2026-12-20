@@ -13,13 +13,6 @@
   <form class="settings">
     <fieldset>
       <legend for="select-field">CrispFonts ✨</legend>
-      <div class="segmented-caption">Settings used when the system is in:</div>
-      <div class="segmented">
-        <input type="radio" name="mode" id="mode-light">
-        <label for="mode-light">Light mode</label>
-        <input type="radio" name="mode" id="mode-dark">
-        <label for="mode-dark">Dark mode</label>
-      </div>
       <p>
         <input type="radio" name="type" id="type-off">
         <label for="type-off" class="preview-off tooltip">
@@ -44,6 +37,15 @@
         </label>
       </p>
       <div id="type-shadow-options" style="display: none;">
+        <div style="margin-left: 25px; margin-top: 10px;">
+          <div class="segmented-caption">Settings used when the system is in:</div>
+          <div class="segmented">
+            <input type="radio" name="mode" id="mode-light">
+            <label for="mode-light">Light mode</label>
+            <input type="radio" name="mode" id="mode-dark">
+            <label for="mode-dark">Dark mode</label>
+          </div>
+        </div>
         <div style="margin-left: 25px; margin-top: 10px;">
           Outline
           <div class="color-options">
@@ -74,7 +76,7 @@
               <input type="radio" name="color" id="color-192">
               <label for="color-192" class="preview-color-192 tooltip">
                 Gray 75%
-                <span class="tooltip-text tooltip-on-top">TODO Gray 75% tooltip.</span>
+                <span class="tooltip-text tooltip-on-top">Ideal for bright-on-dark content.</span>
               </label>
             </span>
             <span>

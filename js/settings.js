@@ -38,13 +38,14 @@ window.onload = function() {
         },
     }
 
-    // The parameters currently being edited
+    // The parameters currently being edited (type is shared by both modes)
     function current() {
-        return mode === 'dark' ? settings.dark : settings
+        return getModeParams(settings, mode)
     }
 
     function set(name, value) {
-        current()[name] = value
+        if (name === 'type' || mode === 'light') settings[name] = value
+        else settings.dark[name] = value
         chrome.storage.local.set(settings)
         updateUi()
     }
@@ -80,7 +81,7 @@ window.onload = function() {
 
         // Focus on the current selected type by default
         Object.keys(elements.type).forEach(k => {
-            if (current().type === k) {
+            if (settings.type === k) {
                 elements.type[k].focus()
             }
         })

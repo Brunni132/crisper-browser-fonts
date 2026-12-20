@@ -3,9 +3,8 @@ const DEFAULT_OPTIONS = {
     color: '0',
     strength: '1.00',
     stroke: '0',
-    // Separate set of parameters used when the system is in dark mode
+    // Separate shadow parameters used when the system is in dark mode (the type is shared by both modes)
     dark: {
-        type: 'shadow',
         color: '192',
         strength: '0.80',
         stroke: '0',
@@ -45,9 +44,14 @@ function getModifiedStyle({ type, color, strength, stroke }) {
     return undefined
 }
 
+// Parameters for the given mode ('light' or 'dark'): the type is shared, the rest is per mode
+function getModeParams(settings, mode) {
+    return mode === 'dark' ? { ...settings.dark, type: settings.type } : settings
+}
+
 function getPageWideStyle(settings) {
-    const lightCss = getModifiedStyle(settings)
-    const darkCss = getModifiedStyle(settings.dark)
+    const lightCss = getModifiedStyle(getModeParams(settings, 'light'))
+    const darkCss = getModifiedStyle(getModeParams(settings, 'dark'))
     let css = ''
     if (lightCss) css += `@media (prefers-color-scheme: light) {* {${lightCss}}}\n`
     if (darkCss) css += `@media (prefers-color-scheme: dark) {* {${darkCss}}}\n`
