@@ -60,13 +60,6 @@ body {
   font-size: 14px;
 }
 
-.preview-stroke {
-  text-rendering: optimizeSpeed;
-  -webkit-font-smoothing: initial;
-  -webkit-text-stroke: 0.5px rgba(0,0,0,1);
-  font-size: 14px;
-}
-
 .preview-off {
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: initial;
@@ -83,12 +76,27 @@ body {
 
 .sample-text {
   font-family: 'Verdana';
+  padding: 0 10px;
 }
 
-@media (prefers-color-scheme: light) {
-  .dark-only {
-    display: none;
-  }
+/* The preview follows the mode being edited (Light | Dark switch), not the system mode */
+.sample-light {
+  background-color: #d0dbff;
+  color: black;
+}
+
+.sample-dark {
+  background-color: #283761;
+  color: white;
+}
+
+.sample-dark .tooltip {
+  border-bottom-color: rgb(128,224,255);
+}
+
+.sample-light .note-dark,
+.sample-dark .note-light {
+  display: none;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -107,9 +115,5 @@ body {
 
   .preview-shadow {
     text-shadow: 0px 0px 0.0px rgba(255,255,255,1) !important;
-  }
-
-  .preview-stroke {
-    -webkit-text-stroke: 0.5px rgba(255,255,255,1) !important;
   }
 }
